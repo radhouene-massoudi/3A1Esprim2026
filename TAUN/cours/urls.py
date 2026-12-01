@@ -4,5 +4,6 @@ from . import views
 urlpatterns = [
 
     path('msg',views.showMsg),
-    path('html',views.getCourses)
+    path('',views.getCourses),
+    path('detail/<int:id>',views.getCourseById,name="e")
 ]
