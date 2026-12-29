@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect
+from django.http import Http404
 from django.http import HttpResponse
 from .models import cours
 from .form import coursForms
@@ -16,6 +17,7 @@ def addCourses(request):
     f=coursForms(request.POST)
     if f.is_valid():
         f.save()
+        f=coursForms()
         return redirect(getCourses)
     return render(request,'cours/add.html',{'form':f})
 def removeCourse(request,t):
@@ -23,4 +25,22 @@ def removeCourse(request,t):
   c=cours.objects.get(id=t)
   c.delete()
   return redirect(getCourses)
-    
+def removeCourse2(request, t):
+    try:
+        c = cours.objects.get(id=t)
+    except cours.DoesNotExist:
+        return render(request, '404.html')
+        
+    c.delete()
+    return redirect(getCourses)
+def updateCourse(request,t):
+    c=cours.objects.get(id=t)
+   # f=coursForms()
+    f=coursForms(request.POST,instance=c)
+    if f.is_valid():
+        f.save()
+        f=coursForms()
+        return redirect(getCourses)
+    else :
+     f=coursForms(instance=c)
+    return render(request,'cours/add.html',{'form':f})

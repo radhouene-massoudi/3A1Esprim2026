@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+    }
+    .carte {
+      width: 100%;
+      max-width: 480px;
+      padding: 48px 32px;
+      text-align: center;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
+    }
+    .code {
+      font-size: 110px;
+      font-weight: 800;
+      line-height: 1;
+      color: #6d28d9;
+    }
+    h1 { margin: 16px 0 12px; font-size: 26px; color: #111827; }
+    p { margin-bottom: 32px; color: #6b7280; line-height: 1.6; }
+    a {
+      display: inline-block;
+      padding: 13px 28px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      background: #6d28d9;
+      border-radius: 50px;
+    }
+    a:hover, a:focus { background: #1e3a8a; }
+  </style>
+</head>
+<body>
+  <main class="carte">
+    <div class="code">404</div>
+    <h1>Oups ! Introuvable</h1>
+    <p>
+      {% if exception and exception != "Resolver404" %}
+        {{ exception }}
+      {% else %}
+        La page demandée n'existe pas.
+      {% endif %}
+    </p>
+    <a href="/cours/">Retour à la liste des cours</a>
+  </main>
+</body>
+</html>

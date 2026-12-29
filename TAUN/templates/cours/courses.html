@@ -22,6 +22,7 @@ cours
         <td>{{c.createdAt |date:'d-m-y'}}</td>
         <td><a href="{% url 'e' c.id %}">detail</a>   
         <a href="detail/{{c.id}}">details</a> 
+        <a href="remove/{{c.id}}">remove</a> 
         </td>
         {% endif %}
     </tr>
